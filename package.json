@@ -25,7 +25,7 @@
   "devDependencies": {
     "@biomejs/biome": "^2.6.8",
     "@types/mustache": "^4.2.6",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "@vitest/coverage-v8": "^5.1.2",
     "rollup-plugin-license": "^3.7.2",
     "tsdown": "^0.23.7",
