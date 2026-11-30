@@ -5,9 +5,9 @@
   "publish_branch": "gh-build-size-assets",
   "event_name": "push",
   "base_label": "main",
-  "base_reference": "e88529cbf82697638533f24f2627a9a59be30cca",
+  "base_reference": "c94da8520e309cb3a4f8e23324d943ee7aafa502",
   "head_label": "main",
-  "head_reference": "c94da8520e309cb3a4f8e23324d943ee7aafa502",
+  "head_reference": "f28bdb2fe57bfef86c513ac9aeb7eba475386915",
   "targets": [
     {
       "id": "total",
