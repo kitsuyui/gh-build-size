@@ -23168,7 +23168,7 @@ var require_core$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		constructor(opts = {}) {
 			this.schemas = {};
 			this.refs = {};
-			this.formats = {};
+			this.formats = Object.create(null);
 			this._compilations = /* @__PURE__ */ new Set();
 			this._loading = {};
 			this._cache = /* @__PURE__ */ new Map();
