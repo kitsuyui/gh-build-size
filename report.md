@@ -1,7 +1,7 @@
 # gh-build-size report
 
 - Repository: **kitsuyui/gh-build-size**
-- Head: `4f721824479dd3116f6aaed5bc1ea0b9df18a130`
+- Head: `7e829b7b7e7b57b032e3ea7060efa1a937e9c3d0`
 
 | File | Raw | Gzip | Brotli |
 | --- | ---: | ---: | ---: |

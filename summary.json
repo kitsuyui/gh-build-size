@@ -5,9 +5,9 @@
   "publish_branch": "gh-build-size-assets",
   "event_name": "push",
   "base_label": "main",
-  "base_reference": "6c37fab8ac2213b71712490fd22ade837009783a",
+  "base_reference": "4f721824479dd3116f6aaed5bc1ea0b9df18a130",
   "head_label": "main",
-  "head_reference": "4f721824479dd3116f6aaed5bc1ea0b9df18a130",
+  "head_reference": "7e829b7b7e7b57b032e3ea7060efa1a937e9c3d0",
   "targets": [
     {
       "id": "total",
@@ -23,20 +23,20 @@
         "raw": {
           "enabled": true,
           "current": 4384023,
-          "base": 4383979,
-          "delta": 44
+          "base": 4384023,
+          "delta": 0
         },
         "gzip": {
           "enabled": true,
           "current": 960075,
-          "base": 960048,
-          "delta": 27
+          "base": 960075,
+          "delta": 0
         },
         "brotli": {
           "enabled": true,
           "current": 763024,
-          "base": 763238,
-          "delta": -214
+          "base": 763024,
+          "delta": 0
         }
       },
       "violations": [],
@@ -56,30 +56,23 @@
         "raw": {
           "enabled": true,
           "current": 1561527,
-          "base": 1561510,
-          "delta": 17
+          "base": 1561527,
+          "delta": 0
         },
         "gzip": {
           "enabled": true,
           "current": 351145,
-          "base": 351135,
-          "delta": 10
+          "base": 351145,
+          "delta": 0
         },
         "brotli": {
           "enabled": true,
           "current": 278341,
-          "base": 278503,
-          "delta": -162
+          "base": 278341,
+          "delta": 0
         }
       },
-      "violations": [
-        {
-          "compression": "gzip",
-          "kind": "no_increase",
-          "message": "351145 B increased from 351135 B",
-          "fail": false
-        }
-      ],
+      "violations": [],
       "badge_path": ".gh-build-size/badges/runtime.svg",
       "target_path": ".gh-build-size/targets/runtime.json"
     },
@@ -96,20 +89,20 @@
         "raw": {
           "enabled": true,
           "current": 2822496,
-          "base": 2822469,
-          "delta": 27
+          "base": 2822496,
+          "delta": 0
         },
         "gzip": {
           "enabled": true,
           "current": 608930,
-          "base": 608913,
-          "delta": 17
+          "base": 608930,
+          "delta": 0
         },
         "brotli": {
           "enabled": true,
           "current": 484683,
-          "base": 484735,
-          "delta": -52
+          "base": 484683,
+          "delta": 0
         }
       },
       "violations": [],
