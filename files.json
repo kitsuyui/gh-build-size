@@ -4,22 +4,22 @@
   "default_branch": "main",
   "publish_branch": "gh-build-size-assets",
   "event_name": "push",
-  "head_reference": "7e829b7b7e7b57b032e3ea7060efa1a937e9c3d0",
+  "head_reference": "2e232cb4f445d155a17eb41a45995df15a760b3c",
   "files": [
     {
       "path": "dist/index.mjs",
       "sizes": {
-        "raw": 1561527,
-        "gzip": 351145,
+        "raw": 1561523,
+        "gzip": 351131,
         "brotli": 278341
       }
     },
     {
       "path": "dist/index.mjs.map",
       "sizes": {
-        "raw": 2822496,
+        "raw": 2822498,
         "gzip": 608930,
-        "brotli": 484683
+        "brotli": 484510
       }
     }
   ]

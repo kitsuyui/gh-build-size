@@ -5,9 +5,9 @@
   "publish_branch": "gh-build-size-assets",
   "event_name": "push",
   "base_label": "main",
-  "base_reference": "4f721824479dd3116f6aaed5bc1ea0b9df18a130",
+  "base_reference": "7e829b7b7e7b57b032e3ea7060efa1a937e9c3d0",
   "head_label": "main",
-  "head_reference": "7e829b7b7e7b57b032e3ea7060efa1a937e9c3d0",
+  "head_reference": "2e232cb4f445d155a17eb41a45995df15a760b3c",
   "targets": [
     {
       "id": "total",
@@ -22,21 +22,21 @@
       "sizes": {
         "raw": {
           "enabled": true,
-          "current": 4384023,
+          "current": 4384021,
           "base": 4384023,
-          "delta": 0
+          "delta": -2
         },
         "gzip": {
           "enabled": true,
-          "current": 960075,
+          "current": 960061,
           "base": 960075,
-          "delta": 0
+          "delta": -14
         },
         "brotli": {
           "enabled": true,
-          "current": 763024,
+          "current": 762851,
           "base": 763024,
-          "delta": 0
+          "delta": -173
         }
       },
       "violations": [],
@@ -55,15 +55,15 @@
       "sizes": {
         "raw": {
           "enabled": true,
-          "current": 1561527,
+          "current": 1561523,
           "base": 1561527,
-          "delta": 0
+          "delta": -4
         },
         "gzip": {
           "enabled": true,
-          "current": 351145,
+          "current": 351131,
           "base": 351145,
-          "delta": 0
+          "delta": -14
         },
         "brotli": {
           "enabled": true,
@@ -88,9 +88,9 @@
       "sizes": {
         "raw": {
           "enabled": true,
-          "current": 2822496,
+          "current": 2822498,
           "base": 2822496,
-          "delta": 0
+          "delta": 2
         },
         "gzip": {
           "enabled": true,
@@ -100,9 +100,9 @@
         },
         "brotli": {
           "enabled": true,
-          "current": 484683,
+          "current": 484510,
           "base": 484683,
-          "delta": 0
+          "delta": -173
         }
       },
       "violations": [],

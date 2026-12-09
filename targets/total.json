@@ -6,23 +6,23 @@
     {
       "path": "dist/index.mjs",
       "sizes": {
-        "raw": 1561527,
-        "gzip": 351145,
+        "raw": 1561523,
+        "gzip": 351131,
         "brotli": 278341
       }
     },
     {
       "path": "dist/index.mjs.map",
       "sizes": {
-        "raw": 2822496,
+        "raw": 2822498,
         "gzip": 608930,
-        "brotli": 484683
+        "brotli": 484510
       }
     }
   ],
   "totals": {
-    "raw": 4384023,
-    "gzip": 960075,
-    "brotli": 763024
+    "raw": 4384021,
+    "gzip": 960061,
+    "brotli": 762851
   }
 }
