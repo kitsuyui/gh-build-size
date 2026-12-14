@@ -5,9 +5,9 @@
   "publish_branch": "gh-build-size-assets",
   "event_name": "push",
   "base_label": "main",
-  "base_reference": "7e829b7b7e7b57b032e3ea7060efa1a937e9c3d0",
+  "base_reference": "2e232cb4f445d155a17eb41a45995df15a760b3c",
   "head_label": "main",
-  "head_reference": "2e232cb4f445d155a17eb41a45995df15a760b3c",
+  "head_reference": "0ec41e164f9bd45dfdddee2ef975c964efca7f05",
   "targets": [
     {
       "id": "total",
@@ -23,20 +23,20 @@
         "raw": {
           "enabled": true,
           "current": 4384021,
-          "base": 4384023,
-          "delta": -2
+          "base": 4384021,
+          "delta": 0
         },
         "gzip": {
           "enabled": true,
           "current": 960061,
-          "base": 960075,
-          "delta": -14
+          "base": 960061,
+          "delta": 0
         },
         "brotli": {
           "enabled": true,
           "current": 762851,
-          "base": 763024,
-          "delta": -173
+          "base": 762851,
+          "delta": 0
         }
       },
       "violations": [],
@@ -56,14 +56,14 @@
         "raw": {
           "enabled": true,
           "current": 1561523,
-          "base": 1561527,
-          "delta": -4
+          "base": 1561523,
+          "delta": 0
         },
         "gzip": {
           "enabled": true,
           "current": 351131,
-          "base": 351145,
-          "delta": -14
+          "base": 351131,
+          "delta": 0
         },
         "brotli": {
           "enabled": true,
@@ -89,8 +89,8 @@
         "raw": {
           "enabled": true,
           "current": 2822498,
-          "base": 2822496,
-          "delta": 2
+          "base": 2822498,
+          "delta": 0
         },
         "gzip": {
           "enabled": true,
@@ -101,8 +101,8 @@
         "brotli": {
           "enabled": true,
           "current": 484510,
-          "base": 484683,
-          "delta": -173
+          "base": 484510,
+          "delta": 0
         }
       },
       "violations": [],
