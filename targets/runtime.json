@@ -6,15 +6,15 @@
     {
       "path": "dist/index.mjs",
       "sizes": {
-        "raw": 1561523,
-        "gzip": 351131,
-        "brotli": 278341
+        "raw": 1560723,
+        "gzip": 350941,
+        "brotli": 278365
       }
     }
   ],
   "totals": {
-    "raw": 1561523,
-    "gzip": 351131,
-    "brotli": 278341
+    "raw": 1560723,
+    "gzip": 350941,
+    "brotli": 278365
   }
 }

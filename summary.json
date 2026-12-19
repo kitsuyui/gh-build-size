@@ -5,9 +5,9 @@
   "publish_branch": "gh-build-size-assets",
   "event_name": "push",
   "base_label": "main",
-  "base_reference": "2e232cb4f445d155a17eb41a45995df15a760b3c",
+  "base_reference": "0ec41e164f9bd45dfdddee2ef975c964efca7f05",
   "head_label": "main",
-  "head_reference": "0ec41e164f9bd45dfdddee2ef975c964efca7f05",
+  "head_reference": "a843226c09b02942b4cb78af616f117fc6454946",
   "targets": [
     {
       "id": "total",
@@ -22,21 +22,21 @@
       "sizes": {
         "raw": {
           "enabled": true,
-          "current": 4384021,
+          "current": 4382781,
           "base": 4384021,
-          "delta": 0
+          "delta": -1240
         },
         "gzip": {
           "enabled": true,
-          "current": 960061,
+          "current": 959752,
           "base": 960061,
-          "delta": 0
+          "delta": -309
         },
         "brotli": {
           "enabled": true,
-          "current": 762851,
+          "current": 762853,
           "base": 762851,
-          "delta": 0
+          "delta": 2
         }
       },
       "violations": [],
@@ -55,21 +55,21 @@
       "sizes": {
         "raw": {
           "enabled": true,
-          "current": 1561523,
+          "current": 1560723,
           "base": 1561523,
-          "delta": 0
+          "delta": -800
         },
         "gzip": {
           "enabled": true,
-          "current": 351131,
+          "current": 350941,
           "base": 351131,
-          "delta": 0
+          "delta": -190
         },
         "brotli": {
           "enabled": true,
-          "current": 278341,
+          "current": 278365,
           "base": 278341,
-          "delta": 0
+          "delta": 24
         }
       },
       "violations": [],
@@ -88,21 +88,21 @@
       "sizes": {
         "raw": {
           "enabled": true,
-          "current": 2822498,
+          "current": 2822058,
           "base": 2822498,
-          "delta": 0
+          "delta": -440
         },
         "gzip": {
           "enabled": true,
-          "current": 608930,
+          "current": 608811,
           "base": 608930,
-          "delta": 0
+          "delta": -119
         },
         "brotli": {
           "enabled": true,
-          "current": 484510,
+          "current": 484488,
           "base": 484510,
-          "delta": 0
+          "delta": -22
         }
       },
       "violations": [],
