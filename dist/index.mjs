@@ -1245,7 +1245,6 @@ var require_sbmh = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	* by Hongli Lai at: https://github.com/FooBarWidget/boyer-moore-horspool
 	*/
 	const EventEmitter = __require("node:events").EventEmitter;
-	const inherits = __require("node:util").inherits;
 	function SBMH(needle) {
 		if (typeof needle === "string") needle = Buffer.from(needle);
 		if (!Buffer.isBuffer(needle)) throw new TypeError("The needle has to be a String or a Buffer.");
@@ -1261,7 +1260,7 @@ var require_sbmh = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		this._lookbehind = Buffer.alloc(needleLength);
 		for (var i = 0; i < needleLength - 1; ++i) this._occ[needle[i]] = needleLength - 1 - i;
 	}
-	inherits(SBMH, EventEmitter);
+	(0, __require("node:util").inherits)(SBMH, EventEmitter);
 	SBMH.prototype.reset = function() {
 		this._lookbehind_size = 0;
 		this.matches = 0;
@@ -4883,7 +4882,42 @@ var require_request$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		channels.trailers = { hasSubscribers: false };
 		channels.error = { hasSubscribers: false };
 	}
-	var Request = class Request {
+	function processHeaderValue(key, val, skipAppend) {
+		if (val && typeof val === "object") throw new InvalidArgumentError(`invalid ${key} header`);
+		val = val != null ? `${val}` : "";
+		if (headerCharRegex.exec(val) !== null) throw new InvalidArgumentError(`invalid ${key} header`);
+		return skipAppend ? val : `${key}: ${val}\r\n`;
+	}
+	function processHeader(request, key, val, skipAppend = false) {
+		if (val && typeof val === "object" && !Array.isArray(val)) throw new InvalidArgumentError(`invalid ${key} header`);
+		else if (val === void 0) return;
+		if (request.host === null && key.length === 4 && key.toLowerCase() === "host") {
+			if (headerCharRegex.exec(val) !== null) throw new InvalidArgumentError(`invalid ${key} header`);
+			request.host = val;
+		} else if (request.contentLength === null && key.length === 14 && key.toLowerCase() === "content-length") {
+			request.contentLength = parseInt(val, 10);
+			if (!Number.isFinite(request.contentLength)) throw new InvalidArgumentError("invalid content-length header");
+		} else if (request.contentType === null && key.length === 12 && key.toLowerCase() === "content-type") {
+			request.contentType = val;
+			if (skipAppend) request.headers[key] = processHeaderValue(key, val, skipAppend);
+			else request.headers += processHeaderValue(key, val);
+		} else if (key.length === 17 && key.toLowerCase() === "transfer-encoding") throw new InvalidArgumentError("invalid transfer-encoding header");
+		else if (key.length === 10 && key.toLowerCase() === "connection") {
+			const value = typeof val === "string" ? val.toLowerCase() : null;
+			if (value !== "close" && value !== "keep-alive") throw new InvalidArgumentError("invalid connection header");
+			else if (value === "close") request.reset = true;
+		} else if (key.length === 10 && key.toLowerCase() === "keep-alive") throw new InvalidArgumentError("invalid keep-alive header");
+		else if (key.length === 7 && key.toLowerCase() === "upgrade") throw new InvalidArgumentError("invalid upgrade header");
+		else if (key.length === 6 && key.toLowerCase() === "expect") throw new NotSupportedError("expect header not supported");
+		else if (tokenRegExp.exec(key) === null) throw new InvalidArgumentError("invalid header key");
+		else if (Array.isArray(val)) for (let i = 0; i < val.length; i++) if (skipAppend) {
+			if (request.headers[key]) request.headers[key] += `,${processHeaderValue(key, val[i], skipAppend)}`;
+			else request.headers[key] = processHeaderValue(key, val[i], skipAppend);
+		} else request.headers += processHeaderValue(key, val[i]);
+		else if (skipAppend) request.headers[key] = processHeaderValue(key, val, skipAppend);
+		else request.headers += processHeaderValue(key, val);
+	}
+	module.exports = class Request {
 		constructor(origin, { path, method, body, headers, query, idempotent, blocking, upgrade, headersTimeout, bodyTimeout, reset, throwOnError, expectContinue }, handler) {
 			if (typeof path !== "string") throw new InvalidArgumentError("path must be a string");
 			else if (path[0] !== "/" && !(path.startsWith("http://") || path.startsWith("https://")) && method !== "CONNECT") throw new InvalidArgumentError("path must be an absolute URL or start with a slash");
@@ -5092,42 +5126,6 @@ var require_request$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			return headers;
 		}
 	};
-	function processHeaderValue(key, val, skipAppend) {
-		if (val && typeof val === "object") throw new InvalidArgumentError(`invalid ${key} header`);
-		val = val != null ? `${val}` : "";
-		if (headerCharRegex.exec(val) !== null) throw new InvalidArgumentError(`invalid ${key} header`);
-		return skipAppend ? val : `${key}: ${val}\r\n`;
-	}
-	function processHeader(request, key, val, skipAppend = false) {
-		if (val && typeof val === "object" && !Array.isArray(val)) throw new InvalidArgumentError(`invalid ${key} header`);
-		else if (val === void 0) return;
-		if (request.host === null && key.length === 4 && key.toLowerCase() === "host") {
-			if (headerCharRegex.exec(val) !== null) throw new InvalidArgumentError(`invalid ${key} header`);
-			request.host = val;
-		} else if (request.contentLength === null && key.length === 14 && key.toLowerCase() === "content-length") {
-			request.contentLength = parseInt(val, 10);
-			if (!Number.isFinite(request.contentLength)) throw new InvalidArgumentError("invalid content-length header");
-		} else if (request.contentType === null && key.length === 12 && key.toLowerCase() === "content-type") {
-			request.contentType = val;
-			if (skipAppend) request.headers[key] = processHeaderValue(key, val, skipAppend);
-			else request.headers += processHeaderValue(key, val);
-		} else if (key.length === 17 && key.toLowerCase() === "transfer-encoding") throw new InvalidArgumentError("invalid transfer-encoding header");
-		else if (key.length === 10 && key.toLowerCase() === "connection") {
-			const value = typeof val === "string" ? val.toLowerCase() : null;
-			if (value !== "close" && value !== "keep-alive") throw new InvalidArgumentError("invalid connection header");
-			else if (value === "close") request.reset = true;
-		} else if (key.length === 10 && key.toLowerCase() === "keep-alive") throw new InvalidArgumentError("invalid keep-alive header");
-		else if (key.length === 7 && key.toLowerCase() === "upgrade") throw new InvalidArgumentError("invalid upgrade header");
-		else if (key.length === 6 && key.toLowerCase() === "expect") throw new NotSupportedError("expect header not supported");
-		else if (tokenRegExp.exec(key) === null) throw new InvalidArgumentError("invalid header key");
-		else if (Array.isArray(val)) for (let i = 0; i < val.length; i++) if (skipAppend) {
-			if (request.headers[key]) request.headers[key] += `,${processHeaderValue(key, val[i], skipAppend)}`;
-			else request.headers[key] = processHeaderValue(key, val[i], skipAppend);
-		} else request.headers += processHeaderValue(key, val[i]);
-		else if (skipAppend) request.headers[key] = processHeaderValue(key, val, skipAppend);
-		else request.headers += processHeaderValue(key, val);
-	}
-	module.exports = Request;
 }));
 // node_modules/undici/lib/dispatcher.js
 var require_dispatcher = /* @__PURE__ */ __commonJSMin(((exports, module) => {
@@ -9676,7 +9674,7 @@ var require_headers = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			type: "header value"
 		});
 		if (headers[kGuard] === "immutable") throw new TypeError("immutable");
-		else if (headers[kGuard] === "request-no-cors") {}
+		else headers[kGuard];
 		return headers[kHeadersList].append(name, value);
 	}
 	var HeadersList = class HeadersList {
@@ -9775,7 +9773,7 @@ var require_headers = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 				type: "header name"
 			});
 			if (this[kGuard] === "immutable") throw new TypeError("immutable");
-			else if (this[kGuard] === "request-no-cors") {}
+			else this[kGuard];
 			if (!this[kHeadersList].contains(name)) return;
 			this[kHeadersList].delete(name);
 		}
@@ -9818,7 +9816,7 @@ var require_headers = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 				type: "header value"
 			});
 			if (this[kGuard] === "immutable") throw new TypeError("immutable");
-			else if (this[kGuard] === "request-no-cors") {}
+			else this[kGuard];
 			this[kHeadersList].set(name, value);
 		}
 		getSetCookie() {
@@ -10828,8 +10826,8 @@ var require_fetch = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		}
 		if (!request.headersList.contains("accept")) request.headersList.append("accept", "*/*");
 		if (!request.headersList.contains("accept-language")) request.headersList.append("accept-language", "*");
-		if (request.priority === null) {}
-		if (subresourceSet.has(request.destination)) {}
+		request.priority;
+		subresourceSet.has(request.destination);
 		mainFetch(fetchParams).catch((err) => {
 			fetchParams.controller.terminate(err);
 		});
@@ -10861,7 +10859,7 @@ var require_fetch = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		})();
 		if (recursive) return response;
 		if (response.status !== 0 && !response.internalResponse) {
-			if (request.responseTainting === "cors") {}
+			request.responseTainting;
 			if (request.responseTainting === "basic") response = filterResponse(response, "basic");
 			else if (request.responseTainting === "cors") response = filterResponse(response, "cors");
 			else if (request.responseTainting === "opaque") response = filterResponse(response, "opaque");
@@ -10984,7 +10982,7 @@ var require_fetch = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		let response = null;
 		let actualResponse = null;
 		const timingInfo = fetchParams.timingInfo;
-		if (request.serviceWorkers === "all") {}
+		request.serviceWorkers;
 		if (response === null) {
 			if (request.redirect === "follow") request.serviceWorkers = "none";
 			actualResponse = response = await httpNetworkOrCacheFetch(fetchParams);
@@ -11059,7 +11057,7 @@ var require_fetch = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		if (httpRequest.body == null && ["POST", "PUT"].includes(httpRequest.method)) contentLengthHeaderValue = "0";
 		if (contentLength != null) contentLengthHeaderValue = isomorphicEncode(`${contentLength}`);
 		if (contentLengthHeaderValue != null) httpRequest.headersList.append("content-length", contentLengthHeaderValue);
-		if (contentLength != null && httpRequest.keepalive) {}
+		contentLength != null && httpRequest.keepalive;
 		if (httpRequest.referrer instanceof URL) httpRequest.headersList.append("referer", isomorphicEncode(httpRequest.referrer.href));
 		appendRequestOriginHeader(httpRequest);
 		appendFetchMetadata(httpRequest);
@@ -11076,13 +11074,12 @@ var require_fetch = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			else httpRequest.headersList.append("accept-encoding", "gzip, deflate");
 		}
 		httpRequest.headersList.delete("host");
-		if (includeCredentials) {}
 		httpRequest.cache = "no-store";
-		if (httpRequest.mode !== "no-store" && httpRequest.mode !== "reload") {}
+		httpRequest.mode !== "no-store" && httpRequest.mode;
 		if (response == null) {
 			if (httpRequest.mode === "only-if-cached") return makeNetworkError("only if cached");
 			const forwardResponse = await httpNetworkFetch(httpFetchParams, includeCredentials, isNewConnectionFetch);
-			if (!safeMethodsSet.has(httpRequest.method) && forwardResponse.status >= 200 && forwardResponse.status <= 399) {}
+			!safeMethodsSet.has(httpRequest.method) && forwardResponse.status >= 200 && forwardResponse.status;
 			if (response == null) response = forwardResponse;
 		}
 		response.urlList = [...httpRequest.urlList];
@@ -11098,7 +11095,6 @@ var require_fetch = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			fetchParams.controller.connection.destroy();
 			response = await httpNetworkOrCacheFetch(fetchParams, isAuthenticationFetch, true);
 		}
-		if (isAuthenticationFetch) {}
 		return response;
 	}
 	async function httpNetworkFetch(fetchParams, includeCredentials = false, forceNewConnection = false) {
@@ -11117,7 +11113,7 @@ var require_fetch = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		let response = null;
 		const timingInfo = fetchParams.timingInfo;
 		request.cache = "no-store";
-		if (request.mode === "websocket") {}
+		request.mode;
 		let requestBody = null;
 		if (request.body == null && fetchParams.processRequestEndOfBody) queueMicrotask(() => fetchParams.processRequestEndOfBody());
 		else if (request.body != null) {
@@ -11669,12 +11665,6 @@ var require_util$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const { types } = __require("util");
 	const { StringDecoder } = __require("string_decoder");
 	const { btoa } = __require("buffer");
-	/** @type {PropertyDescriptor} */
-	const staticPropertyDescriptors = {
-		enumerable: true,
-		writable: false,
-		configurable: false
-	};
 	/**
 	* @see https://w3c.github.io/FileAPI/#readOperation
 	* @param {import('./filereader').FileReader} fr
@@ -11830,7 +11820,11 @@ var require_util$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		}, new Uint8Array(size));
 	}
 	module.exports = {
-		staticPropertyDescriptors,
+		staticPropertyDescriptors: {
+			enumerable: true,
+			writable: false,
+			configurable: false
+		},
 		readOperation,
 		fireAProgressEvent
 	};
@@ -22351,17 +22345,6 @@ var require_utils$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		return acc;
 	}
 	/**
-	* @typedef {Object} GetIPV6Result
-	* @property {boolean} error - Indicates if there was an error parsing the IPv6 address.
-	* @property {string} address - The parsed IPv6 address.
-	* @property {string} [zone] - The zone identifier, if present.
-	*/
-	/**
-	* @param {string} value
-	* @returns {boolean}
-	*/
-	const nonSimpleDomain = RegExp.prototype.test.bind(/[^!"$&'()*+,\-.;=_`a-z{}~]/u);
-	/**
 	* @param {Array<string>} buffer
 	* @returns {boolean}
 	*/
@@ -22593,7 +22576,7 @@ var require_utils$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		return uriTokens.length ? uriTokens.join("") : void 0;
 	}
 	module.exports = {
-		nonSimpleDomain,
+		nonSimpleDomain: RegExp.prototype.test.bind(/[^!"$&'()*+,\-.;=_`a-z{}~]/u),
 		recomposeAuthority,
 		normalizeComponentEncoding,
 		removeDotSegments,
@@ -24782,7 +24765,11 @@ var require_if = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const codegen_1 = require_codegen();
 	const util_1 = require_util();
-	const def = {
+	function hasSchema(it, keyword) {
+		const schema = it.schema[keyword];
+		return schema !== void 0 && !(0, util_1.alwaysValidSchema)(it, schema);
+	}
+	exports.default = {
 		keyword: "if",
 		schemaType: ["object", "boolean"],
 		trackErrors: true,
@@ -24827,11 +24814,6 @@ var require_if = /* @__PURE__ */ __commonJSMin(((exports) => {
 			}
 		}
 	};
-	function hasSchema(it, keyword) {
-		const schema = it.schema[keyword];
-		return schema !== void 0 && !(0, util_1.alwaysValidSchema)(it, schema);
-	}
-	exports.default = def;
 }));
 // node_modules/ajv/dist/vocabularies/applicator/thenElse.js
 var require_thenElse = /* @__PURE__ */ __commonJSMin(((exports) => {
@@ -33748,14 +33730,6 @@ var require_tags = /* @__PURE__ */ __commonJSMin(((exports) => {
 		set: set.set,
 		timestamp: timestamp.timestamp
 	};
-	const coreKnownTags = {
-		"tag:yaml.org,2002:binary": binary.binary,
-		"tag:yaml.org,2002:merge": merge.merge,
-		"tag:yaml.org,2002:omap": omap.omap,
-		"tag:yaml.org,2002:pairs": pairs.pairs,
-		"tag:yaml.org,2002:set": set.set,
-		"tag:yaml.org,2002:timestamp": timestamp.timestamp
-	};
 	function getTags(customTags, schemaName, addMergeTag) {
 		const schemaTags = schemas.get(schemaName);
 		if (schemaTags && !customTags) return addMergeTag && !schemaTags.includes(merge.merge) ? schemaTags.concat(merge.merge) : schemaTags.slice();
@@ -33781,7 +33755,14 @@ var require_tags = /* @__PURE__ */ __commonJSMin(((exports) => {
 			return tags;
 		}, []);
 	}
-	exports.coreKnownTags = coreKnownTags;
+	exports.coreKnownTags = {
+		"tag:yaml.org,2002:binary": binary.binary,
+		"tag:yaml.org,2002:merge": merge.merge,
+		"tag:yaml.org,2002:omap": omap.omap,
+		"tag:yaml.org,2002:pairs": pairs.pairs,
+		"tag:yaml.org,2002:set": set.set,
+		"tag:yaml.org,2002:timestamp": timestamp.timestamp
+	};
 	exports.getTags = getTags;
 }));
 // node_modules/yaml/dist/schema/Schema.js
@@ -33885,7 +33866,11 @@ var require_Document = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var applyReviver = require_applyReviver();
 	var createNode = require_createNode();
 	var directives = require_directives();
-	var Document = class Document {
+	function assertCollection(contents) {
+		if (identity.isCollection(contents)) return true;
+		throw new Error("Expected a YAML collection as document contents");
+	}
+	exports.Document = class Document {
 		constructor(value, replacer, options) {
 			/** A comment before this Document */
 			this.commentBefore = null;
@@ -34146,11 +34131,6 @@ var require_Document = /* @__PURE__ */ __commonJSMin(((exports) => {
 			return stringifyDocument.stringifyDocument(this, options);
 		}
 	};
-	function assertCollection(contents) {
-		if (identity.isCollection(contents)) return true;
-		throw new Error("Expected a YAML collection as document contents");
-	}
-	exports.Document = Document;
 }));
 // node_modules/yaml/dist/errors.js
 var require_errors = /* @__PURE__ */ __commonJSMin(((exports) => {
