@@ -4,7 +4,7 @@
   "default_branch": "main",
   "publish_branch": "gh-build-size-assets",
   "event_name": "push",
-  "head_reference": "2f0f2972a77574276417d89fbfa22426a8350080",
+  "head_reference": "558bb7c243d8d5ad8880bb6e623df1adefcf32f2",
   "files": [
     {
       "path": "dist/index.mjs",
