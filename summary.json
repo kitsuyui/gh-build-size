@@ -5,9 +5,9 @@
   "publish_branch": "gh-build-size-assets",
   "event_name": "push",
   "base_label": "main",
-  "base_reference": "2f0f2972a77574276417d89fbfa22426a8350080",
+  "base_reference": "558bb7c243d8d5ad8880bb6e623df1adefcf32f2",
   "head_label": "main",
-  "head_reference": "558bb7c243d8d5ad8880bb6e623df1adefcf32f2",
+  "head_reference": "59c2c1b40385c135528b4c258f62229e4f2f22cf",
   "targets": [
     {
       "id": "total",
@@ -22,21 +22,21 @@
       "sizes": {
         "raw": {
           "enabled": true,
-          "current": 4382781,
+          "current": 4394569,
           "base": 4382781,
-          "delta": 0
+          "delta": 11788
         },
         "gzip": {
           "enabled": true,
-          "current": 959752,
+          "current": 960475,
           "base": 959752,
-          "delta": 0
+          "delta": 723
         },
         "brotli": {
           "enabled": true,
-          "current": 762853,
+          "current": 763114,
           "base": 762853,
-          "delta": 0
+          "delta": 261
         }
       },
       "violations": [],
@@ -55,24 +55,31 @@
       "sizes": {
         "raw": {
           "enabled": true,
-          "current": 1560723,
+          "current": 1561070,
           "base": 1560723,
-          "delta": 0
+          "delta": 347
         },
         "gzip": {
           "enabled": true,
-          "current": 350941,
+          "current": 351050,
           "base": 350941,
-          "delta": 0
+          "delta": 109
         },
         "brotli": {
           "enabled": true,
-          "current": 278365,
+          "current": 278228,
           "base": 278365,
-          "delta": 0
+          "delta": -137
         }
       },
-      "violations": [],
+      "violations": [
+        {
+          "compression": "gzip",
+          "kind": "no_increase",
+          "message": "351050 B increased from 350941 B",
+          "fail": false
+        }
+      ],
       "badge_path": ".gh-build-size/badges/runtime.svg",
       "target_path": ".gh-build-size/targets/runtime.json"
     },
@@ -88,21 +95,21 @@
       "sizes": {
         "raw": {
           "enabled": true,
-          "current": 2822058,
+          "current": 2833499,
           "base": 2822058,
-          "delta": 0
+          "delta": 11441
         },
         "gzip": {
           "enabled": true,
-          "current": 608811,
+          "current": 609425,
           "base": 608811,
-          "delta": 0
+          "delta": 614
         },
         "brotli": {
           "enabled": true,
-          "current": 484488,
+          "current": 484886,
           "base": 484488,
-          "delta": 0
+          "delta": 398
         }
       },
       "violations": [],
