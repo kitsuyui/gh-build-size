@@ -3142,6 +3142,7 @@ var require_util$6 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			"sha512"
 		];
 		supportedHashes = crypto.getHashes().filter((hash) => possibleRelevantHashes.includes(hash));
+		/* c8 ignore next 3 */
 	} catch {}
 	function responseURL(response) {
 		const urlList = response.urlList;
@@ -22590,21 +22591,24 @@ var require_utils$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 var require_schemes = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const { isUUID } = require_utils$4();
 	const URN_REG = /([\da-z][\d\-a-z]{0,31}):((?:[\w!$'()*+,\-.:;=@]|%[\da-f]{2})+)/iu;
-	const supportedSchemeNames = [
+	const supportedSchemeNames = /** @type {const} */ ([
 		"http",
 		"https",
 		"ws",
 		"wss",
 		"urn",
 		"urn:uuid"
-	];
+	]);
 	/** @typedef {supportedSchemeNames[number]} SchemeName */
 	/**
 	* @param {string} name
 	* @returns {name is SchemeName}
 	*/
 	function isValidSchemeName(name) {
-		return supportedSchemeNames.indexOf(name) !== -1;
+		return supportedSchemeNames.indexOf(
+			name
+			/** @type {*} */
+		) !== -1;
 	}
 	/**
 	* @callback SchemeFn
@@ -22712,25 +22716,25 @@ var require_schemes = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		urnComponent.nss = (uuidComponent.uuid || "").toLowerCase();
 		return urnComponent;
 	}
-	const http = {
+	const http = /** @type {SchemeHandler} */ ({
 		scheme: "http",
 		domainHost: true,
 		parse: httpParse,
 		serialize: httpSerialize
-	};
-	const https = {
+	});
+	const https = /** @type {SchemeHandler} */ ({
 		scheme: "https",
 		domainHost: http.domainHost,
 		parse: httpParse,
 		serialize: httpSerialize
-	};
-	const ws = {
+	});
+	const ws = /** @type {SchemeHandler} */ ({
 		scheme: "ws",
 		domainHost: true,
 		parse: wsParse,
 		serialize: wsSerialize
-	};
-	const SCHEMES = {
+	});
+	const SCHEMES = /** @type {Record<SchemeName, SchemeHandler>} */ ({
 		http,
 		https,
 		ws,
@@ -22752,14 +22756,14 @@ var require_schemes = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			serialize: urnuuidSerialize,
 			skipNormalize: true
 		}
-	};
+	});
 	Object.setPrototypeOf(SCHEMES, null);
 	/**
 	* @param {string|undefined} scheme
 	* @returns {SchemeHandler|undefined}
 	*/
 	function getSchemeHandler(scheme) {
-		return scheme && (SCHEMES[scheme] || SCHEMES[scheme.toLowerCase()]) || void 0;
+		return scheme && (SCHEMES /** @type {SchemeName} */[scheme] || SCHEMES /** @type {SchemeName} */[scheme.toLowerCase()]) || void 0;
 	}
 	module.exports = {
 		wsIsSecure,
@@ -22779,8 +22783,8 @@ var require_fast_uri = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	* @returns {T}
 	*/
 	function normalize(uri, options) {
-		if (typeof uri === "string") uri = serialize(parse(uri, options), options);
-		else if (typeof uri === "object") uri = parse(serialize(uri, options), options);
+		if (typeof uri === "string") uri = /** @type {T} */ (serialize(parse(uri, options), options));
+		else if (typeof uri === "object") uri = /** @type {T} */ (parse(serialize(uri, options), options));
 		return uri;
 	}
 	/**
@@ -37542,7 +37546,7 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var Scalar = require_Scalar();
 	var YAMLMap = require_YAMLMap();
 	var YAMLSeq = require_YAMLSeq();
-	require_cst();
+	var cst = require_cst();
 	var lexer = require_lexer();
 	var lineCounter = require_line_counter();
 	var parser = require_parser();
@@ -37567,6 +37571,7 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.Scalar = Scalar.Scalar;
 	exports.YAMLMap = YAMLMap.YAMLMap;
 	exports.YAMLSeq = YAMLSeq.YAMLSeq;
+	exports.CST = cst;
 	exports.Lexer = lexer.Lexer;
 	exports.LineCounter = lineCounter.LineCounter;
 	exports.Parser = parser.Parser;
@@ -37902,7 +37907,7 @@ function getInputs() {
 async function loadConfig(configPath) {
 	const absolutePath = path.resolve(configPath);
 	const raw = await fs.readFile(absolutePath, "utf8");
-	const parsed = absolutePath.endsWith(".json") ? JSON.parse(raw) : import_dist.parse(raw);
+	const parsed = absolutePath.endsWith(".json") ? JSON.parse(raw) : import_dist.default.parse(raw);
 	if (!validateConfig(parsed)) throw new Error(`Invalid config: ${JSON.stringify(validateConfig.errors, null, 2)}`);
 	return parsed;
 }
